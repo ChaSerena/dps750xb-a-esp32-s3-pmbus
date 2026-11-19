@@ -1,0 +1,9 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+main/project_config.h
+.DS_Store
+*.bin
+*.elf
+*.map

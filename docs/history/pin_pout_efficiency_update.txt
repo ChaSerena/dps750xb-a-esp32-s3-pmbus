@@ -1,0 +1,13 @@
+Pin/Pout/Efficiency update
+
+OLED title removed. OLED layout now shows:
+VIN, IIN, Pin, VOUT, IOUT, and Pout/Efficiency.
+
+Calculations:
+- Pin = VIN * IIN
+- Pout = VOUT * IOUT
+- Efficiency = Pout / Pin * 100%
+
+Web page http://192.168.1.103/ now includes Pin, Pout, and Efficiency rows and refreshes every second.
+
+The updated firmware compiled and flashed successfully. Wi-Fi and HTTP startup were verified. The final reboot used for verification reported PMBus I2C timeouts, so the page showed the PMBus waiting state until the PSU bus responds.

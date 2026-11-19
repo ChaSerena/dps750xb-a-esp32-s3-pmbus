@@ -1,0 +1,20 @@
+DPS750XB-A PMBus Web Interface
+
+Firmware features:
+- PMBus: GPIO4 SCL, GPIO5 SDA, address 0x5B
+- OLED: GPIO6 SCL, GPIO7 SDA, display label address 0x78 configured as 7-bit 0x3C
+- Wi-Fi STA SSID: CU_IOT
+- Static IPv4: 192.168.1.103
+- Netmask: 255.255.255.0
+- Gateway: 192.168.1.1
+- HTTP URL: http://192.168.1.103/
+
+The web page refreshes every second and displays VIN, IIN, VOUT, IOUT, temperature, and fan speed. Final validation from the computer returned HTTP 200 content with:
+VIN 228.00 V
+IIN 0.1875 A
+VOUT 12.102 V
+IOUT 0.7266 A
+Temperature 25.00 C
+Fan 6744 RPM
+
+The ESP32 remained running after the HTTP request and continued PMBus/OLED updates.

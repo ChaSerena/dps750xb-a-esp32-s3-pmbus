@@ -1,0 +1,13 @@
+GPIO remap update
+
+Firmware constants changed only:
+- PMBus SCL: GPIO4
+- PMBus SDA: GPIO5
+- OLED SCL: GPIO6
+- OLED SDA: GPIO7
+
+The firmware was rebuilt and flashed successfully. Boot log confirmed:
+PMBus SDA=5 SCL=4 addr=0x5B
+OLED SDA=7 SCL=6 addr=0x3C (label 0x78)
+
+OLED I2C writes did not report errors. During verification, PMBus 0x5B reads failed repeatedly, so the OLED displays its PMBus error status until the PMBus wiring/device responds on GPIO4/5.

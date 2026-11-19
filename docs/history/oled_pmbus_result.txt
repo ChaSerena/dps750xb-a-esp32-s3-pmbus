@@ -1,0 +1,19 @@
+ESP32-S3-N16R8 + DPS750XB-A + 0.96-inch OLED
+
+Firmware flashed successfully over /dev/cu.usbmodem101.
+
+I2C wiring:
+- PMBus: GPIO14 SDA, GPIO13 SCL, 7-bit address 0x5B
+- OLED: GPIO16 SDA, GPIO15 SCL
+- OLED label address: 0x78 (8-bit write address), configured in firmware as 7-bit 0x3C
+
+OLED display:
+- DPS750XB-A
+- VIN 228.8V
+- IIN 0.090A
+- VOUT 12.14V
+- IOUT 0.606-0.684A (load-dependent)
+- T 24.5C
+- FAN 6736-6751 RPM
+
+The firmware refreshes the OLED once per second and also prints the PMBus values on the USB serial console. The final verification log showed successful PMBus reads and no OLED I2C write errors.

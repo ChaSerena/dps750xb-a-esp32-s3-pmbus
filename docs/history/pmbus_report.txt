@@ -1,0 +1,21 @@
+DPS750XB-A PMBus read via ESP32-S3-N16R8
+
+Connection:
+- ESP32-S3 GPIO13: SCL
+- ESP32-S3 GPIO14: SDA
+- USB OTG serial: /dev/cu.usbmodem101
+
+I2C scan:
+- 0x53
+- 0x5B (DPS750XB-A PMBus endpoint)
+
+Latest complete PMBus frame at address 0x5B:
+Command  Data (little-endian word)  PEC  Raw       Decoded
+0x88      92 F3                      EB   0xF392    READ_VIN      228.50 V
+0x89      17 C0                      93   0xC017    READ_IIN        0.08984 A
+0x8B      48 18                      76   0x1848    READ_VOUT      12.140625 V
+0x8C      AF C0                      3A   0xC0AF    READ_IOUT       0.68359 A
+0x8D      62 F0                      B8   0xF062    READ_TEMP_1    24.50 degC
+0x90      58 1A                      C2   0x1A58    READ_FAN_SPEED_1 6744 RPM
+
+The ESP32 firmware printed the same PMBus block repeatedly. One scan interval reported no devices, then the bus recovered and 0x5B responded normally.

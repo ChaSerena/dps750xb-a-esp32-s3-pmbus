@@ -1,0 +1,7 @@
+OLED layout correction
+
+The OLED last line was split into two rows:
+- Row 6: POUT <value>W
+- Row 7: EFF <value>%
+
+The DPS750XB-A title was removed earlier. The firmware was rebuilt and flashed successfully. The Web server remains reachable; the current page is waiting for PMBus 0x5B to respond during this verification cycle.

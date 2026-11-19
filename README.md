@@ -9,6 +9,17 @@
 - Wi-Fi STA 模式与静态 IPv4，网页每秒刷新。
 - 串口输出测量值；PMBus 无应答时显示错误/等待状态。
 
+## 硬件介绍
+
+本项目由 ESP32-S3-N16R8、DPS750XB-A 电源的 PMBus 接口和 0.96 英寸 I2C OLED 组成。ESP32-S3 负责采集电源遥测数据，通过 OLED 提供本地读数，并通过 Wi-Fi 提供网页监控；PMBus 与 OLED 分别使用两组 I2C 引脚，接线见下表。
+
+**为了极致节省成本，PCB 采用两层板设计（顶层 + 底层）。** 两层板方案用于降低 PCB 制造成本，作为本项目硬件设计的成本优先取舍。
+
+PCB 原始工程文件已包含在仓库中：
+
+- [Board1 PCB 工程（2026-11-19，.epro2）](hardware/ProDoc_Board1_2026-11-19.epro2)
+- 可使用嘉立创 EDA 专业版导入该工程，查看和修改硬件设计。
+
 ## 接线
 
 | 设备 | 信号 | ESP32-S3 GPIO |
@@ -58,4 +69,7 @@ OLED 字模为最小字符集；当前版本缺少 `W` 和 `%` 字模，功率/�
 
 ## 项目内容
 
-`main/main.c` 包含采集、OLED、Wi-Fi 和 HTTP 功能；根目录 CMake 与 sdkconfig.defaults 用于构建。`docs/history/` 保存此前采集和更新记录，部分记录对应旧引脚或旧固件，请以本 README 和源码为准。
+- `main/main.c`：PMBus 采集、OLED、Wi-Fi 和 HTTP 功能。
+- 根目录 `CMakeLists.txt` 与 `sdkconfig.defaults`：ESP-IDF 构建配置。
+- `hardware/`：两层板 PCB 原始工程文件。
+- `docs/history/`：此前采集和更新记录；部分记录对应旧引脚或旧固件，请以本 README 和源码为准。
